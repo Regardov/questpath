@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff">
+  <title>QuestPath — карта знаний</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#"><span class="mark">Q</span>questpath</a><button class="outline small" id="profileButton">Профиль</button></header>
+  <main>
+    <section id="welcome" class="welcome">
+      <div class="intro"><p class="eyebrow">ОБУЧЕНИЕ В ФОРМАТЕ ПРИКЛЮЧЕНИЯ</p><h1>Твои знания.<br>Твоя карта.<br>Твой путь.</h1><p class="lead">Исследуй мир заданий, проходи квесты и открывай новые уровни. Маршрут подстраивается под твой класс или курс.</p><div class="benefits"><p><b>Квесты по уровню</b><span>Задания под твою программу</span></p><p><b>Твой прогресс</b><span>Результаты сохраняются на устройстве</span></p></div></div>
+      <section class="panel"><p class="eyebrow">ПЕРВЫЙ ШАГ</p><h2>Создай профиль</h2><p class="muted">Заполни короткую анкету, чтобы подобрать карту квестов.</p>
+        <form id="signup">
+          <label for="name">Как тебя зовут?</label><input id="name" name="name" placeholder="Например, Денис" maxlength="40" required>
+          <div class="fields"><div><label for="age">Возраст</label><input id="age" name="age" type="number" min="10" max="100" placeholder="14" required></div><div><label for="track">Где учишься?</label><select id="track"><option value="school">Школа</option><option value="college">Колледж / вуз</option></select></div></div>
+          <label id="gradeLabel" for="grade">Класс</label><select id="grade"></select>
+          <label for="interest">Что интереснее всего? <span class="muted">(необязательно)</span></label><select id="interest"><option>Хочу попробовать всё</option><option>Математика и логика</option><option>Языки и литература</option><option>Наука и технологии</option><option>История и общество</option></select>
+          <button class="outline submit" type="submit">Открыть мою карту <span>→</span></button><p class="fine">Демо-версия: данные профиля сохраняются только в этом браузере.</p>
+        </form>
+      </section>
+    </section>
+    <section id="dashboard" class="hidden">
+      <div class="dashhead"><div><p class="eyebrow">ТВОЁ ПРИКЛЮЧЕНИЕ</p><h1>Привет, <span id="userName"></span>!</h1><p class="muted">Выбирай точку на карте и начинай квест.</p></div><button id="edit" class="outline">Изменить профиль</button></div>
+      <div class="stats"><article><span>Пройдено квестов</span><strong id="done">0</strong></article><article><span>Набрано очков</span><strong id="points">0</strong></article><article><span>Общий прогресс</span><strong id="progress">0%</strong></article></div>
+      <section class="map-section"><h2>Карта квестов</h2><p id="subtitle" class="muted">Твой персональный маршрут</p><div id="map" class="map"></div></section>
+      <section class="panel activity"><h2>Последняя активность</h2><div id="activity" class="muted">Здесь появятся твои первые достижения.</div></section>
+    </section>
+  </main>
+  <div id="modal" class="backdrop hidden"><section class="panel dialog"><button id="close" class="close" aria-label="Закрыть">×</button><p id="category" class="eyebrow">ОБРАЗОВАТЕЛЬНЫЙ КВЕСТ</p><h2 id="questTitle"></h2><p id="description" class="muted"></p><p id="counter" class="muted"></p><div id="question"></div><p id="feedback" class="muted"></p><div class="actions"><button id="check" class="outline">Проверить ответ</button><button id="next" class="outline hidden">Дальше →</button></div></section></div>
+  <div id="toast" class="toast hidden"></div>
+  <footer>Q &nbsp; QuestPath <span>·</span> Учись, исследуй, открывай.</footer>
+  <script src="app.js"></script>
+</body></html>
